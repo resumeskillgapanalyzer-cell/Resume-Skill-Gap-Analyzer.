@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Skill Gap Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #07111f;
+            --card: rgba(255,255,255,0.95);
+            --text: #0f172a;
+            --accent: #2563eb;
+            --accent-2: #7c3aed;
+            --success: #16a34a;
+            --danger: #dc2626;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #07111f, #1e293b 60%, #0f172a);
+            color: #f8fafc;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #0f172a, #2563eb 55%, #7c3aed);
+            padding: 90px 20px 70px;
+            color: white;
+        }
+
+        .hero .badge {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 45%, #fdf2f8 100%);
+            color: var(--text);
+            border-radius: 18px;
+            box-shadow: 0 16px 45px rgba(0,0,0,0.16);
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card {
+            transition: 0.3s ease;
+            border: none;
+            border-radius: 16px;
+            min-height: 220px;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.14);
+        }
+
+        .btn-custom {
+            padding: 12px 30px;
+            font-size: 18px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            color: #0f172a;
+            font-weight: 600;
+            margin: 4px;
+        }
+
+        .pill.success { background: #dcfce7; color: #166534; }
+        .pill.danger { background: #fee2e2; color: #991b1b; }
+        .pill.info { background: #dbeafe; color: #1d4ed8; }
+
+        .stat-box {
+            border-radius: 16px;
+            padding: 18px;
+            background: linear-gradient(135deg, #fef3c7, #fce7f3 60%, #e0f2fe);
+            border: 1px solid #f9a8d4;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.7);
+        }
+
+        .dashboard-panel {
+            border-radius: 18px;
+            background: linear-gradient(135deg, #fef7ed, #fdf2f8 60%, #eef2ff);
+            padding: 20px;
+            border: 1px solid #f5c9d8;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+        }
+
+        .insight-chip {
+            display: inline-block;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: #eff6ff;
+            color: #1d4ed8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 6px 6px 0 0;
+        }
+
+        .login-card {
+            background: linear-gradient(135deg, #fff7ed, #fdf2f8 70%, #eef2ff);
+            border: 1px solid #f5c9d8;
+        }
+
+        .auth-toggle .btn {
+            border-radius: 999px;
+            margin-right: 8px;
+        }
+
+        .auth-toggle .btn.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        .auth-screen { display: block; }
+        #mainApp { display: none; }
+        .result-card { display: none; }
+        .metric-value { font-size: 1.7rem; font-weight: 700; }
+        .mini-bar { height: 10px; border-radius: 999px; overflow: hidden; }
+        .mini-bar > div { height: 100%; }
+
+        footer {
+            background: rgba(2,6,23,0.9);
+            color: #cbd5e1;
+            padding: 24px 12px;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark" style="background: rgba(2,6,23,0.8);">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#authScreen" id="brandLink"><i class="bi bi-file-earmark-person"></i> Resume Skill Gap Analyzer</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link active" href="#authScreen" id="homeLink">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="#upload" id="analysisLink">Analysis</a></li>
+                <li class="nav-item"><a class="nav-link" href="#authScreen" id="loginLink">Login</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div id="authScreen" class="auth-screen">
+<section class="hero text-center">
+    <div class="container">
+        <span class="badge rounded-pill px-3 py-2 mb-3">AI-assisted resume intelligence</span>
+        <h1 class="display-4 fw-bold">Advanced Resume Skill Gap Analysis</h1>
+        <p class="lead mt-3 mx-auto" style="max-width: 760px;">
+            Compare your resume against a job description, surface the strongest matching skills, and identify the gaps that will improve your interview readiness.
+        </p>
+        <a href="#login" class="btn btn-light btn-lg btn-custom mt-3">Continue to Login</a>
+    </div>
+</section>
+
+<section id="login" class="container py-5">
+    <div class="glass-card p-4 p-lg-5">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+                <h2 class="fw-bold mb-3">Access your dashboard</h2>
+                <p class="text-muted mb-0">Sign in or create an account to start reviewing resumes and unlock the analysis workspace.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="login-card p-4 rounded-4">
+                    <div class="auth-toggle mb-3">
+                        <button type="button" class="btn btn-sm btn-outline-primary active" id="showLoginTab">Login</button>
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="showSignupTab">Sign Up</button>
+                    </div>
+
+                    <form id="loginForm">
+                        <h4 class="fw-bold mb-3">Member Login</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input type="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Enter password" required>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Sign In</button>
+                        <div id="loginMessage" class="mt-3 small text-muted"></div>
+                    </form>
+
+                    <form id="signupForm" style="display:none;">
+                        <h4 class="fw-bold mb-3">Create Account</h4>
+                        <div class="mb-3">
+                            <label class="form-label">Full name</label>
+                            <input type="text" class="form-control" placeholder="Alex Johnson" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email address</label>
+                            <input type="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" placeholder="Create password" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Account type</label>
+                            <select class="form-select">
+                                <option>Job Seeker</option>
+                                <option>Recruiter</option>
+                                <option>Hiring Manager</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Create Account</button>
+                        <div id="signupMessage" class="mt-3 small text-muted"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<div id="mainApp">
+<section id="upload" class="container py-5">
+    <div class="glass-card p-4 p-lg-5">
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-7">
+                <div class="dashboard-panel mb-4">
+                    <h2 class="mb-3">Advanced resume intelligence</h2>
+                    <p class="text-muted mb-3">Upload a text file or paste your resume and the target job description to generate a polished skill-gap report with clear priorities.</p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="insight-chip">Keyword matching</span>
+                        <span class="insight-chip">ATS guidance</span>
+                        <span class="insight-chip">Gap prioritization</span>
+                        <span class="insight-chip">Actionable next steps</span>
+                    </div>
+                </div>
+                <form id="analysisForm" class="dashboard-panel">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Upload resume file</label>
+                        <input id="resumeFile" type="file" class="form-control" accept=".txt,.md,.csv">
+                        <div class="form-text">Text files are supported for quick analysis.</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Resume content</label>
+                        <textarea id="resumeText" class="form-control" rows="8" placeholder="Paste your resume content here..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Job description</label>
+                        <textarea id="jobDescription" class="form-control" rows="7" placeholder="Paste the target job description here..."></textarea>
+                    </div>
+                    <div class="d-flex gap-2 flex-wrap">
+                        <button type="submit" class="btn btn-primary btn-lg">Analyze Resume</button>
+                        <button type="button" id="clearBtn" class="btn btn-outline-secondary btn-lg">Clear</button>
+                    </div>
+                </form>
+            </div>
+            <div class="col-lg-5">
+                <div class="stat-box mb-3">
+                    <h5 class="fw-bold mb-2">What this report highlights</h5>
+                    <div class="pill info"><i class="bi bi-lightning-charge"></i> Keyword coverage</div>
+                    <div class="pill success"><i class="bi bi-check2-circle"></i> Matched strengths</div>
+                    <div class="pill danger"><i class="bi bi-exclamation-circle"></i> Missing skills</div>
+                </div>
+                <div class="stat-box">
+                    <h5 class="fw-bold mb-2">Suggested focus areas</h5>
+                    <ul class="mb-0 ps-3">
+                        <li>Strengthen domain-specific keywords</li>
+                        <li>Show measurable project experience</li>
+                        <li>Add cloud, AI, or data capabilities where relevant</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-3">
+    <h2 class="text-center mb-4">Key capabilities</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+                <i class="bi bi-graph-up-arrow display-4 text-primary"></i>
+                <h4 class="mt-3">Skill matching</h4>
+                <p>Measures how well your resume aligns with the target role.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+                <i class="bi bi-cpu display-4 text-success"></i>
+                <h4 class="mt-3">Priority gaps</h4>
+                <p>Finds the most important missing capabilities to add next.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card feature-card p-4 text-center">
+                <i class="bi bi-stars display-4 text-danger"></i>
+                <h4 class="mt-3">Smart recommendations</h4>
+                <p>Turns the analysis into practical resume improvement steps.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div id="resultCard" class="glass-card p-4 p-lg-5 result-card">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="dashboard-panel mb-4">
+                    <h3 class="fw-bold mb-3">Executive analysis summary</h3>
+                    <p id="insightText" class="mb-3 text-muted"></p>
+                    <div id="summaryChips" class="d-flex flex-wrap"></div>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="stat-box">
+                            <div class="text-muted small">Resume match</div>
+                            <div id="matchValue" class="metric-value">0%</div>
+                            <div class="mini-bar bg-light mt-2">
+                                <div id="matchBar" class="bg-success" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="stat-box">
+                            <div class="text-muted small">ATS readiness</div>
+                            <div id="atsValue" class="metric-value">0%</div>
+                            <div class="mini-bar bg-light mt-2">
+                                <div id="atsBar" class="bg-primary" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="stat-box">
+                    <h5 class="fw-bold mb-3">Matched skills</h5>
+                    <div id="matchedSkills"></div>
+                </div>
+                <div class="stat-box mt-3">
+                    <h5 class="fw-bold mb-3">Missing skills</h5>
+                    <div id="missingSkills"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mt-1">
+            <div class="col-lg-6">
+                <div class="stat-box">
+                    <h5 class="fw-bold mb-3">Recommended next steps</h5>
+                    <ul id="recommendations" class="mb-0 ps-3"></ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="stat-box">
+                    <h5 class="fw-bold mb-3">Resume strength profile</h5>
+                    <div id="profileSummary" class="text-muted"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+<footer class="text-center">
+    <p class="mb-0">© 2026 Resume Skill Gap Analyzer | Built with HTML, Bootstrap, and JavaScript</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const skillProfiles = [
+        { name: 'python', category: 'Programming' },
+        { name: 'java', category: 'Programming' },
+        { name: 'javascript', category: 'Programming' },
+        { name: 'typescript', category: 'Programming' },
+        { name: 'react', category: 'Frontend' },
+        { name: 'node', category: 'Backend' },
+        { name: 'node.js', category: 'Backend' },
+        { name: 'html', category: 'Frontend' },
+        { name: 'css', category: 'Frontend' },
+        { name: 'sql', category: 'Data' },
+        { name: 'mysql', category: 'Data' },
+        { name: 'postgresql', category: 'Data' },
+        { name: 'mongodb', category: 'Data' },
+        { name: 'flask', category: 'Backend' },
+        { name: 'django', category: 'Backend' },
+        { name: 'fastapi', category: 'Backend' },
+        { name: 'aws', category: 'Cloud' },
+        { name: 'docker', category: 'DevOps' },
+        { name: 'kubernetes', category: 'DevOps' },
+        { name: 'machine learning', category: 'AI/ML' },
+        { name: 'ml', category: 'AI/ML' },
+        { name: 'ai', category: 'AI/ML' },
+        { name: 'data science', category: 'Data' },
+        { name: 'pandas', category: 'Data' },
+        { name: 'numpy', category: 'Data' },
+        { name: 'tensorflow', category: 'AI/ML' },
+        { name: 'pytorch', category: 'AI/ML' },
+        { name: 'spark', category: 'Data' },
+        { name: 'git', category: 'Tools' },
+        { name: 'linux', category: 'Tools' },
+        { name: 'c++', category: 'Programming' },
+        { name: 'c#', category: 'Programming' },
+        { name: 'rest api', category: 'Backend' },
+        { name: 'api', category: 'Backend' },
+        { name: 'agile', category: 'Methodology' },
+        { name: 'scrum', category: 'Methodology' },
+        { name: 'testing', category: 'Quality' },
+        { name: 'pytest', category: 'Quality' },
+        { name: 'selenium', category: 'Quality' },
+        { name: 'excel', category: 'Tools' },
+        { name: 'power bi', category: 'Data' },
+        { name: 'tableau', category: 'Data' },
+        { name: 'communication', category: 'Soft Skills' },
+        { name: 'leadership', category: 'Soft Skills' },
+        { name: 'problem solving', category: 'Soft Skills' },
+        { name: 'teamwork', category: 'Soft Skills' },
+        { name: 'debugging', category: 'Quality' },
+        { name: 'cybersecurity', category: 'Security' },
+        { name: 'cloud', category: 'Cloud' },
+        { name: 'devops', category: 'DevOps' }
+    ];
+
+    const form = document.getElementById('analysisForm');
+    const resumeFile = document.getElementById('resumeFile');
+    const resumeText = document.getElementById('resumeText');
+    const jobDescription = document.getElementById('jobDescription');
+    const resultCard = document.getElementById('resultCard');
+    const matchValue = document.getElementById('matchValue');
+    const atsValue = document.getElementById('atsValue');
+    const matchBar = document.getElementById('matchBar');
+    const atsBar = document.getElementById('atsBar');
+    const matchedSkills = document.getElementById('matchedSkills');
+    const missingSkills = document.getElementById('missingSkills');
+    const recommendations = document.getElementById('recommendations');
+    const insightText = document.getElementById('insightText');
+    const summaryChips = document.getElementById('summaryChips');
+    const profileSummary = document.getElementById('profileSummary');
+    const clearBtn = document.getElementById('clearBtn');
+    const authScreen = document.getElementById('authScreen');
+    const mainApp = document.getElementById('mainApp');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const loginMessage = document.getElementById('loginMessage');
+    const signupMessage = document.getElementById('signupMessage');
+    const showLoginTab = document.getElementById('showLoginTab');
+    const showSignupTab = document.getElementById('showSignupTab');
+    const brandLink = document.getElementById('brandLink');
+    const homeLink = document.getElementById('homeLink');
+    const analysisLink = document.getElementById('analysisLink');
+    const loginLink = document.getElementById('loginLink');
+
+    function showAuthView() {
+        authScreen.style.display = 'block';
+        mainApp.style.display = 'none';
+        window.location.hash = 'authScreen';
+    }
+
+    function showAnalysisView() {
+        authScreen.style.display = 'none';
+        mainApp.style.display = 'block';
+        document.getElementById('upload').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        window.location.hash = 'upload';
+    }
+
+    function setAuthMode(mode) {
+        if (mode === 'signup') {
+            loginForm.style.display = 'none';
+            signupForm.style.display = 'block';
+            showSignupTab.classList.add('active');
+            showLoginTab.classList.remove('active');
+        } else {
+            loginForm.style.display = 'block';
+            signupForm.style.display = 'none';
+            showLoginTab.classList.add('active');
+            showSignupTab.classList.remove('active');
+        }
+    }
+
+    function normalize(text) {
+        return (text || '').toLowerCase().replace(/[^a-z0-9+#.\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function extractSkills(text) {
+        const normalized = normalize(text);
+        const found = [];
+        skillProfiles.forEach((profile) => {
+            if (normalized.includes(profile.name)) {
+                found.push(profile);
+            }
+        });
+        return found.filter((value, index, self) => self.findIndex(item => item.name === value.name) === index);
+    }
+
+    function renderPills(container, items, variant) {
+        if (!items.length) {
+            container.innerHTML = '<span class="pill">No skills detected</span>';
+            return;
+        }
+        container.innerHTML = items.map(item => `<span class="pill ${variant}">${item.name} <small class="text-muted">${item.category}</small></span>`).join('');
+    }
+
+    function computeAnalysis(resume, job) {
+        const resumeSkills = extractSkills(resume);
+        const jobSkills = extractSkills(job);
+        const matched = jobSkills.filter(skill => resumeSkills.some(item => item.name === skill.name));
+        const missing = jobSkills.filter(skill => !resumeSkills.some(item => item.name === skill.name));
+
+        const coverage = jobSkills.length ? matched.length / jobSkills.length : 0;
+        const completeness = resumeSkills.length ? resumeSkills.length / Math.max(jobSkills.length, 1) : 0;
+        const matchPercent = Math.round(Math.min(100, coverage * 100));
+        const atsScore = Math.round(Math.min(100, Math.max(20, Math.round((coverage * 0.7 + completeness * 0.3) * 100))));
+
+        const recs = missing.slice(0, 5).map(skill => `Add ${skill.name} to your resume and portfolio with a project example.`);
+        if (!recs.length) {
+            recs.push('Your resume already covers most of the required skills.');
+        }
+
+        let insight = 'Your resume shows solid baseline coverage, but targeted improvement in high-value keywords will increase your match rate.';
+        if (matchPercent >= 70) {
+            insight = 'Your profile is well aligned with the role. Focus on polishing evidence and adding a few missing high-priority skills.';
+        } else if (matchPercent >= 40) {
+            insight = 'There is a meaningful overlap with the role. Strengthening your experience around the missing keywords will improve your fit quickly.';
+        } else {
+            insight = 'The role and your current resume are not closely aligned yet. Reworking the resume around the job requirements will have the biggest impact.';
+        }
+
+        const profile = [
+            `Detected ${resumeSkills.length} resume skills`,
+            `Target role mentions ${jobSkills.length} job skills`,
+            `${matched.length} are already covered and ${missing.length} still need attention.`
+        ];
+
+        return { resumeSkills, jobSkills, matched, missing, matchPercent, atsScore, recs, insight, profile };
+    }
+
+    function displayResults(data) {
+        resultCard.style.display = 'block';
+        matchValue.textContent = data.matchPercent + '%';
+        atsValue.textContent = data.atsScore + '%';
+        matchBar.style.width = data.matchPercent + '%';
+        atsBar.style.width = data.atsScore + '%';
+        insightText.textContent = data.insight;
+        summaryChips.innerHTML = data.profile.map(item => `<span class="insight-chip">${item}</span>`).join('');
+        profileSummary.innerHTML = data.profile.map(item => `<div class="mb-2">• ${item}</div>`).join('');
+        renderPills(matchedSkills, data.matched, 'success');
+        renderPills(missingSkills, data.missing, 'danger');
+        recommendations.innerHTML = data.recs.map(item => `<li>${item}</li>`).join('');
+        resultCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const resumeValue = resumeText.value.trim();
+        const jobValue = jobDescription.value.trim();
+
+        if (!resumeValue && !resumeFile.files.length) {
+            alert('Please paste resume text or upload a text file.');
+            return;
+        }
+
+        if (!jobValue) {
+            alert('Please paste a job description.');
+            return;
+        }
+
+        let resumeContent = resumeValue;
+        if (resumeFile.files.length) {
+            const file = resumeFile.files[0];
+            if (file.type === 'text/plain' || file.name.toLowerCase().endsWith('.txt') || file.name.toLowerCase().endsWith('.md') || file.name.toLowerCase().endsWith('.csv')) {
+                const text = await file.text();
+                resumeContent = text;
+                resumeText.value = text;
+            } else {
+                alert('Please upload a text-based file such as .txt, .md, or .csv.');
+                return;
+            }
+        }
+
+        const analysis = computeAnalysis(resumeContent, jobValue);
+        displayResults(analysis);
+    });
+
+    clearBtn.addEventListener('click', function () {
+        form.reset();
+        resultCard.style.display = 'none';
+        matchedSkills.innerHTML = '';
+        missingSkills.innerHTML = '';
+        recommendations.innerHTML = '';
+        insightText.textContent = '';
+        profileSummary.innerHTML = '';
+    });
+
+    showLoginTab.addEventListener('click', function () {
+        setAuthMode('login');
+    });
+
+    showSignupTab.addEventListener('click', function () {
+        setAuthMode('signup');
+    });
+
+    brandLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showAuthView();
+    });
+
+    homeLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showAuthView();
+    });
+
+    analysisLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showAnalysisView();
+    });
+
+    loginLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showAuthView();
+    });
+
+    loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        loginMessage.textContent = 'Login successful. Opening the analysis workspace now.';
+        loginMessage.className = 'mt-3 small text-success fw-semibold';
+        showAnalysisView();
+    });
+
+    signupForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+        signupMessage.textContent = 'Account created successfully. Opening the analysis workspace now.';
+        signupMessage.className = 'mt-3 small text-success fw-semibold';
+        showAnalysisView();
+    });
+
+    setAuthMode('login');
+</script>
+</body>
+</html>
